@@ -392,6 +392,7 @@ for label, value, color in summary_data:
 
 # ── Freeze panes & save ─────────────────────────────────────────
 ws.freeze_panes = "A4"
-output_path = r"c:\Users\mogan\Desktop\pdd app\PLIS_Test_Cases.xlsx"
+import os
+output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PLIS_Test_Cases.xlsx")
 wb.save(output_path)
 print(f"Excel file saved: {output_path}")
