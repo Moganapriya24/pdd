@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Learning Intelligence System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="header">
+        <h1>Personalized Learning Intelligence System</h1>
+        <div class="user-pill" id="user-pill" style="display: none;">
+            <span class="online-indicator"></span>
+            <span id="header-user-name">Mogana Priya</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Top Navigation Menu -->
+    <nav class="topnav" id="topnav">
+        <button onclick="showScreen(2)" class="nav-link" id="nav-btn-2">📊 Dashboard</button>
+        <button onclick="showScreen(3)" class="nav-link" id="nav-btn-3">👤 Profile</button>
+        <button onclick="showScreen(4)" class="nav-link" id="nav-btn-4">📝 Assessment</button>
+        <button onclick="showScreen(5)" class="nav-link" id="nav-btn-5">🔍 NLP Analysis</button>
+        <button onclick="showScreen(6)" class="nav-link" id="nav-btn-6">💡 Recommendations</button>
+        <button onclick="showScreen(7)" class="nav-link" id="nav-btn-7">📅 Study Plan</button>
+        <button onclick="showScreen(8)" class="nav-link" id="nav-btn-8">📈 Progress</button>
+        <button onclick="showScreen(9)" class="nav-link" id="nav-btn-9">💬 AI Chat</button>
+        <button onclick="showScreen(10)" class="nav-link" id="nav-btn-10">🏆 Report</button>
+    </nav>
+
+    <main class="main-container">
+        <!-- SCREEN 1: LOGIN -->
+        <section id="screen1" class="screen active">
+            <div class="card login-card">
+                <div class="icon-header">🤖</div>
+                <h2>Student Portal Login</h2>
+                <p class="subtitle">Enter your details to open your personalized dashboard.</p>
+                
+                <div class="login-error" id="login-error">Invalid email or password</div>
+                
+                <div class="input-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" placeholder="e.g. mogana@pdd.edu" value="mogana@pdd.edu" required>
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" value="password123" required>
+                </div>
+                
+                <button class="btn btn-primary" onclick="login()">Login Now</button>
+            </div>
+        </section>
+
+        <!-- SCREEN 2: DASHBOARD -->
+        <section id="screen2" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 2</span>
+                    <h2>Smart Dashboard</h2>
+                    <p class="subtitle">Real-time view of your performance, weak areas, and cognitive feedback.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="box glow-purple">
+                        <div class="icon">📊</div>
+                        <h3>Learning Score</h3>
+                        <p class="stat-val" id="db-learning-score">--%</p>
+                    </div>
+                    <div class="box glow-blue">
+                        <div class="icon">📚</div>
+                        <h3>Completed Topics</h3>
+                        <p class="stat-val" id="db-completed-topics">--</p>
+                    </div>
+                    <div class="box glow-orange">
+                        <div class="icon">⚠️</div>
+                        <h3>Weak Areas</h3>
+                        <div class="tag-container" id="db-weak-areas">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <div class="box glow-green">
+                        <div class="icon">🚀</div>
+                        <h3>AI Status</h3>
+                        <p class="stat-val text-green" id="db-ai-status">Improving</p>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-secondary" onclick="showScreen(3)">Next: Profile 👤</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: PROFILE -->
+        <section id="screen3" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 3</span>
+                    <h2>Student Profile</h2>
+                    <p class="subtitle">Academic records and customizable educational milestones.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <div class="profile-details-card">
+                        <div class="avatar-container">👩‍💻</div>
+                        <div class="details-rows">
+                            <p><strong>Name:</strong> <span id="prof-name">--</span></p>
+                            <p><strong>Course:</strong> <span id="prof-course">--</span></p>
+                            <p><strong>Learning Level:</strong> <span id="prof-level" class="badge-text">--</span></p>
+                            <p><strong>Current Rank:</strong> <span id="prof-rank">--</span></p>
+                            <p><strong>Learning Mode:</strong> <span id="prof-mode">--</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-edit-card">
+                        <h3>Update Learning Goals</h3>
+                        <div class="input-group">
+                            <label for="prof-goal-input">Learning Goal</label>
+                            <input type="text" id="prof-goal-input" placeholder="e.g. Learn Transformers">
+                        </div>
+                        <div class="input-group">
+                            <label for="prof-skills-input">Skills (comma separated)</label>
+                            <input type="text" id="prof-skills-input" placeholder="e.g. Python, ML, NLP">
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="updateProfile()">Save Goals</button>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(2)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(4)">Next: Assessment 📝</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 4: ASSESSMENT -->
+        <section id="screen4" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 4</span>
+                    <h2>Cognitive Assessment</h2>
+                    <p class="subtitle">Submit answers to check your understanding of core concepts.</p>
+                </div>
+
+                <div class="assessment-box">
+                    <div class="question-prompt">
+                        <span class="q-icon">💡</span>
+                        <div>
+                            <h4>Active Assessment Prompt:</h4>
+                            <p id="assessment-question">Explain how Natural Language Processing (NLP) helps in personalized learning.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="assessment-answer">Your Essay Response (Write at least 20-30 words including keywords like NLP, personalize, adapt, feedback, understanding)</label>
+                        <textarea id="assessment-answer" placeholder="Type your response here..." required></textarea>
+                    </div>
+                    <p id="assessment-status" class="status-msg"></p>
+                </div>
+
+                <div class="nav-footer">
+                    <div class="nav-footer-left">
+                        <button class="btn btn-border" onclick="showScreen(3)">Back</button>
+                    </div>
+                    <div class="nav-footer-right">
+                        <button class="btn btn-primary" onclick="submitAssessment()">Submit & Analyze</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 5: NLP ANALYSIS -->
+        <section id="screen5" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 5</span>
+                    <h2>Natural Language Processing Analysis</h2>
+                    <p class="subtitle">Syntactic and keyword accuracy report from your latest assessment.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="box glow-blue">
+                        <div class="icon">🔍</div>
+                        <h3>Keywords Extracted</h3>
+                        <div class="tag-container" id="nlp-keywords">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                    <div class="box glow-purple">
+                        <div class="icon">🎯</div>
+                        <h3>Semantic Accuracy</h3>
+                        <p class="stat-val" id="nlp-accuracy">--%</p>
+                    </div>
+                    <div class="box glow-green">
+                        <div class="icon">🧠</div>
+                        <h3>Concept Score</h3>
+                        <p class="stat-val" id="nlp-concept-score">--</p>
+                    </div>
+                    <div class="box glow-orange">
+                        <div class="icon">✍️</div>
+                        <h3>Grammar & Quality</h3>
+                        <p class="stat-val" id="nlp-grammar">--%</p>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(4)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(6)">Next: Recommendations 💡</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 6: RECOMMENDATIONS -->
+        <section id="screen6" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 6</span>
+                    <h2>AI-Driven Recommendations</h2>
+                    <p class="subtitle">Curated study content matches your skill strengths and weaknesses.</p>
+                </div>
+
+                <div class="grid recommendations-grid">
+                    <div class="box recommendation-item">
+                        <div class="rec-icon">🎥</div>
+                        <div class="rec-details">
+                            <h3>Recommended Video</h3>
+                            <p id="rec-video" class="rec-text">--</p>
+                            <span class="rec-badge label-video">Video Lesson</span>
+                        </div>
+                    </div>
+                    
+                    <div class="box recommendation-item">
+                        <div class="rec-icon">📝</div>
+                        <div class="rec-details">
+                            <h3>Curated Study Notes</h3>
+                            <p id="rec-notes" class="rec-text">--</p>
+                            <span class="rec-badge label-notes">PDF Document</span>
+                        </div>
+                    </div>
+
+                    <div class="box recommendation-item">
+                        <div class="rec-icon">❓</div>
+                        <div class="rec-details">
+                            <h3>Practice Lab / Quiz</h3>
+                            <p id="rec-practice" class="rec-text">--</p>
+                            <span class="rec-badge label-quiz">Hands-on Practice</span>
+                        </div>
+                    </div>
+
+                    <div class="box recommendation-item">
+                        <div class="rec-icon">📌</div>
+                        <div class="rec-details">
+                            <h3>Highest Priority Focus</h3>
+                            <p id="rec-focus" class="rec-text">--</p>
+                            <span class="rec-badge label-focus">Core Skill</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(5)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(7)">Next: Study Plan 📅</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 7: STUDY PLAN -->
+        <section id="screen7" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 7</span>
+                    <h2>AI Generated Study Plan</h2>
+                    <p class="subtitle">A dynamic, personalized learning calendar based on your profile.</p>
+                </div>
+
+                <div class="study-grid" id="study-plan-container">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(6)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(8)">Next: Progress 📈</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 8: PROGRESS -->
+        <section id="screen8" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 8</span>
+                    <h2>Progress Tracking</h2>
+                    <p class="subtitle">Interactive data bars measuring core metric performance over time.</p>
+                </div>
+
+                <div class="progress-section">
+                    <div class="progress-row">
+                        <div class="progress-labels">
+                            <span>Learning Accuracy</span>
+                            <span id="prog-accuracy-val">--%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="prog-accuracy-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-row">
+                        <div class="progress-labels">
+                            <span>Topic Completion</span>
+                            <span id="prog-completion-val">--%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="prog-completion-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-row">
+                        <div class="progress-labels">
+                            <span>Quiz Performance</span>
+                            <span id="prog-quiz-val">--%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="prog-quiz-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-row">
+                        <div class="progress-labels">
+                            <span>Study Consistency</span>
+                            <span id="prog-consistency-val">--%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="prog-consistency-bar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(7)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(9)">Next: AI Chat 💬</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 9: CHAT ASSISTANT -->
+        <section id="screen9" class="screen">
+            <div class="card chat-card">
+                <div class="card-header">
+                    <span class="badge">Screen 9</span>
+                    <h2>AI Chat Assistant</h2>
+                    <p class="subtitle">Ask doubts about NLP, Tokenization, Study Plans or Python and get answers.</p>
+                </div>
+
+                <div class="chat-wrapper">
+                    <div class="chat-history" id="chat-history-container">
+                        <!-- Chat bubbles loaded dynamically -->
+                    </div>
+                    
+                    <div class="chat-input-area">
+                        <textarea id="chat-input-msg" placeholder="Ask your doubts here... e.g. What is tokenization?" required></textarea>
+                        <button class="btn btn-primary chat-btn" onclick="sendChatMessage()">Ask AI</button>
+                    </div>
+                </div>
+
+                <div class="nav-footer">
+                    <button class="btn btn-border" onclick="showScreen(8)">Back</button>
+                    <button class="btn btn-secondary" onclick="showScreen(10)">Next: Report 🏆</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCREEN 10: REPORT -->
+        <section id="screen10" class="screen">
+            <div class="card">
+                <div class="card-header">
+                    <span class="badge">Screen 10</span>
+                    <h2>Final Performance Report</h2>
+                    <p class="subtitle">Automated assessment feedback and milestone classifications.</p>
+                </div>
+
+                <div class="grid">
+                    <div class="box glow-green">
+                        <div class="icon">💪</div>
+                        <h3>Strong Area</h3>
+                        <p class="stat-val" id="rep-strong">Programming</p>
+                    </div>
+                    <div class="box glow-orange">
+                        <div class="icon">📉</div>
+                        <h3>Weak Area</h3>
+                        <p class="stat-val" id="rep-weak">Data Analysis</p>
+                    </div>
+                    <div class="box glow-blue">
+                        <div class="icon">📈</div>
+                        <h3>Improvement Rate</h3>
+                        <p class="stat-val" id="rep-improvement">--%</p>
+                    </div>
+                    <div class="box glow-purple">
+                        <div class="icon">🏆</div>
+                        <h3>Final Status</h3>
+                        <p class="stat-val text-yellow" id="rep-status">--</p>
+                    </div>
+                </div>
+
+                <div class="nav-footer dashboard-direct">
+                    <button class="btn btn-border" onclick="showScreen(9)">Back</button>
+                    <button class="btn btn-primary" onclick="showScreen(2)">Go to Dashboard 📊</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Personalized Learning Intelligence System. Connected to Local Python Backend.</p>
+    </footer>
+
+    <script src="./app.js"></script>
+</body>
+</html>

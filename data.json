@@ -1,0 +1,91 @@
+{
+  "student": {
+    "email": "mogana@pdd.edu",
+    "password": "password123",
+    "name": "Mogana Priya",
+    "course": "B.Tech Information Technology",
+    "learning_level": "Advanced Beginner",
+    "skills": [
+      "Python",
+      "HTML",
+      "SQL",
+      "Machine Learning"
+    ],
+    "goal": "Improve AI and NLP concepts",
+    "rank": "Top Performer",
+    "learning_mode": "Adaptive Learning"
+  },
+  "dashboard": {
+    "learning_score": 62,
+    "completed_topics": 44,
+    "weak_areas": [
+      "Stop Word Removal"
+    ],
+    "ai_status": "Steadily Improving"
+  },
+  "assessment": {
+    "question": "Explain how NLP helps in personalized learning.",
+    "submitted": true,
+    "answer": "goood",
+    "nlp_analysis": {
+      "keywords": [
+        "Learning",
+        "AI",
+        "Education"
+      ],
+      "accuracy": 40,
+      "concept_score": "Needs Improvement",
+      "grammar": 87
+    }
+  },
+  "study_plan": [
+    {
+      "day": "Monday",
+      "topic": "NLP Basics",
+      "status": "Completed"
+    },
+    {
+      "day": "Tuesday",
+      "topic": "Tokenization",
+      "status": "In Progress"
+    },
+    {
+      "day": "Wednesday",
+      "topic": "Stop Word Removal",
+      "status": "Pending"
+    },
+    {
+      "day": "Thursday",
+      "topic": "Feature Extraction",
+      "status": "Pending"
+    },
+    {
+      "day": "Friday",
+      "topic": "Quiz Practice",
+      "status": "Pending"
+    },
+    {
+      "day": "Saturday",
+      "topic": "Revision",
+      "status": "Pending"
+    }
+  ],
+  "progress": {
+    "learning_accuracy": 61,
+    "topic_completion": 81,
+    "quiz_performance": 90,
+    "study_consistency": 90
+  },
+  "chat_history": [
+    {
+      "sender": "ai",
+      "message": "Hi Mogana Priya! I am your AI learning assistant. How can I help you today?"
+    }
+  ],
+  "report": {
+    "strong_area": "Programming",
+    "weak_area": "Data Analysis",
+    "improvement_pct": 18,
+    "final_status": "Excellent"
+  }
+}
